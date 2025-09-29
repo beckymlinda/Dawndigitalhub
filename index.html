@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dawn Digital Hub — Web | Systems | Graphics</title>
+  <!-- Favicon / Logo for the browser tab -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="description" content="Dawn Digital Hub — We build websites, develop systems and craft graphics." />
+  <!-- FAVICON (replace with your file) -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SITE STYLES -->
+  <style>
+    /* ===== Brand colors ===== */
+    :root{
+      --brand-dark: #52074f; /* deep purple */
+      --brand-accent: #dd8027; /* orange */
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.08);
+      --radius: 14px;
+    }
+    /* ===== Reset & base ===== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+        padding-top: 76px; /* height of your header + some spacing */
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#222;
+      background: linear-gradient(180deg, #fff 0%, #fbf8ff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* ===== Container ===== */
+    .container{max-width:1150px;margin:0 auto;padding:28px}
+
+    /* ===== Header / Nav ===== */
+  header {
+  background-color: #000;  /* solid black */
+  position: fixed;          /* change from sticky to fixed */
+  top: 0;
+  left: 0;
+  width: 100%;  
+   z-index: 9999;            /* very high to stay on top */
+  padding: 10px 0;
+}
+
+section {
+  scroll-margin-top: 135px; /* height of your fixed header */
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(82,7,79,0.12);
+}
+
+.brand h1 {
+  font-size: 18px;
+  margin: 0;
+  color: #fff; /* white text */
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  color: #fff; /* white text */
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+nav a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #fff; /* white links */
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background: var(--brand-accent);
+  color: #000; /* contrast on hover */
+}
+.underline-orange {
+  display: inline-block;          /* so border fits text width */
+  border-bottom: 3px solid #dd8027; /* dark orange underline */
+  padding-bottom: 4px;            /* space between text and line */
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--brand-accent); /* button accent color */
+  color: #000; /* button text */
+  font-weight: 700;
+}
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  background-color: #111; /* dark background */
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background-color: #222;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #dd8027;
+  box-shadow: 0 0 8px rgba(221,128,39,0.4);
+  outline: none;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.contact-form .btn {
+  background-color: #dd8027;
+  color: #000;
+  border: none;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form .btn:hover {
+  background-color: #ffa550;
+}
+
+.contact-form .ghost {
+  background-color: transparent;
+  border: 2px solid #dd8027;
+  color: #dd8027;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form .ghost:hover {
+  background-color: #dd8027;
+  color: #000;
+}
+
+.contact-form .form-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info {
+  margin-top: 12px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+    /* ===== Hero ===== */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:34px;align-items:center;padding:44px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(82,7,79,0.03), rgba(221,128,39,0.02));padding:28px;border-radius:18px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--brand-accent),var(--brand-dark));color:#fff;font-weight:700;font-size:12px}
+    .hero h2{font-size:36px;margin:14px 0 8px}
+    .hero p.lead{color:var(--muted);margin:0 0 18px}
+
+    /* CTA buttons */
+    .ctas{display:flex;gap:12px}
+    .ghost{border:2px solid var(--brand-dark);padding:10px 14px;border-radius:12px;font-weight:700}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .feature{background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(82,7,79,0.04);min-height:120px;display:flex;flex-direction:column;gap:10px}
+    .feature h4{margin:0}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Portfolio carousel */
+    .portfolio{margin-top:28px}
+    .carousel{display:flex;gap:12px;overflow:hidden;padding-bottom:6px}
+    .card{min-width:300px;border-radius:12px;background:#fff;padding:16px;box-shadow:0 16px 40px rgba(82,7,79,0.05);transform:translateZ(0);transition:transform .36s cubic-bezier(.2,.9,.3,1);}
+    .card:hover{transform:translateY(-10px) scale(1.02)}
+    .card img{width:100%;border-radius:8px;display:block}
+
+    /* About / values */
+    .about{display:flex;gap:22px;align-items:center;margin-top:36px}
+    .about .text{flex:1}
+    .about img{width:360px;border-radius:12px;box-shadow:0 24px 60px rgba(82,7,79,0.06)}
+
+    /* Contact form */
+    .contact{margin-top:36px;background:linear-gradient(180deg,#fff, #fff);padding:22px;border-radius:12px;box-shadow:0 12px 40px rgba(82,7,79,0.04)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #e8e8ee;font-size:14px}
+
+    /* Footer */
+    footer{margin-top:40px;padding:22px 0;color:var(--muted);font-size:14px}
+
+    /* ===== Micro-interactions ===== */
+    .tilt{transform-style:preserve-3d;will-change:transform}
+
+    /* ===== Responsive ===== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .about{flex-direction:column}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+      nav{display:none}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+    }
+
+    /* small flourish */
+    .badge{display:inline-block;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,var(--brand-dark),var(--brand-accent));color:white;font-weight:700}
+
+    /* subtle animated gradient underline */
+    .animated-underline{background-image:linear-gradient(90deg,var(--brand-accent),var(--brand-dark));background-size:200% 2px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:6px;display:inline-block;transition:background-position .6s}
+    .animated-underline:hover{background-position:100% 100%}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+<div class="logo">
+  <img src="logo.png" alt="Dawn Digital Hub Logo" style="width:100%; height:100%; border-radius:12px; object-fit:cover;">
+</div>
+        <div>
+          <h1>Dawn Digital Hub</h1>
+          <p>Web • Systems • Graphics</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card tilt" id="heroCard">
+        <span class="eyebrow">We build &amp; design</span>
+        <h2>Beautiful websites. Reliable systems. Memorable designs.</h2>
+        <p class="lead">Dawn Digital Hub helps startups and businesses in Malawi (and beyond) turn ideas into fast, secure, and attractive digital products.</p>
+
+        <div class="ctas">
+          <a href="#contact" class="btn">Request Quote</a>
+          <a href="#portfolio" class="ghost">View Work</a>
+        </div>
+
+        <div class="features" style="margin-top:20px">
+          <div class="feature">
+            <h4>Websites</h4>
+            <p>Responsive websites, landing pages, e-commerce and CMS-driven experiences.</p>
+          </div>
+          <div class="feature">
+            <h4>Systems</h4>
+            <p>Custom business systems, integrations, and admin dashboards tailored to your workflow.</p>
+          </div>
+          <div class="feature">
+            <h4>Graphics</h4>
+            <p>Branding, social posts, banners and print-ready art for campaigns and events.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side quick-contact + stats -->
+      <aside>
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:0 18px 44px rgba(82,7,79,0.05)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div class="badge">Fast Turnaround</div>
+              <div style="font-weight:700;margin-top:8px">From MK 150,000</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Contact</div>
+              <div style="font-weight:700">+265881620093</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbf8ff);text-align:center">
+              <div style="font-weight:800">120+</div>
+              <div style="font-size:12px;color:var(--muted)">Projects</div>
+            </div>
+            <div style="padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbf8ff);text-align:center">
+              <div style="font-weight:800">4.9</div>
+              <div style="font-size:12px;color:var(--muted)">Avg Rating</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button id="msgBtn" class="ghost">Message</button>
+            <a href="#contact" class="btn">Start</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio">
+      <h3 class="animated-underline">Recent Work</h3>
+      <div class="carousel" id="carousel" aria-live="polite" style="margin-top:12px">
+        <!-- sample cards (replace images with real links) -->
+        <div class="card tilt">
+  <img src="woderland.png" alt="Wonderland Academy Website Screenshot" />
+  <h4 style="margin-top:10px">School Website & Graphics: Wonderland Academy</h4>
+  <p style="color:var(--muted); font-size:13px; margin:6px 0">
+    Full school website with student portal, gallery, and custom graphics design.
+  </p>
+</div>
+
+        <div class="card tilt">
+          <img src="pharma.png" alt="Project screenshot" />
+          <h4 style="margin-top:10px">Custom Pharmacy Management System</h4>
+<p style="color:var(--muted);font-size:13px;margin:6px 0">
+  Inventory Tracking Made Easy • Automated Sales and Billing • Role-Based User Access • Real-time Reporting & Analytics
+</p>
+        </div>
+        <div class="card tilt">
+          <img src="first.png" alt="Project screenshot" />
+          <h4 style="margin-top:10px">Branding: Tamba Africa</h4>
+          <p style="color:var(--muted);font-size:13px;margin:6px 0">Logo, social assets and poster templates</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="text">
+        <h3 class="underline-orange">About Dawn Digital Hub</h3>
+        <p style="color:var(--muted)">We are a small but focused team building practical digital products. Our goal is to help businesses grow online with reliable systems and clear branding.
+        </p>
+
+        <ul style="margin-top:12px;color:var(--muted)">
+          <li>Local support — understand the Malawi market</li>
+          <li>Secure practices — backups &amp; hosting guidance</li>
+          <li>Clear pricing — straightforward quotes &amp; timelines</li>
+        </ul>
+
+        <div style="margin-top:14px">
+          <a href="#contact" class="btn">Get a quote</a>
+          <a href="#services" class="ghost">Our services</a>
+        </div>
+      </div>
+
+      <img src="dawndigitalhub.png" alt="Team working" />
+    </section>
+
+    <!-- SERVICES (repeatable) -->
+    <section id="services" style="margin-top:30px">
+      <h3 class="underline-orange">Services we offer</h3>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div style="padding:16px;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(82,7,79,0.04)">
+          <h4>Web Development</h4>
+          <p style="color:var(--muted)">Landing pages, CMS, e-commerce, and performance optimization.</p>
+        </div>
+        <div style="padding:16px;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(82,7,79,0.04)">
+          <h4>Systems & Integrations</h4>
+          <p style="color:var(--muted)">Custom dashboards, reporting, and third-party integrations like PayChangu.</p>
+        </div>
+        <div style="padding:16px;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(82,7,79,0.04)">
+          <h4>Branding & Graphics</h4>
+          <p style="color:var(--muted)">Logos, posters, social media graphics, and print-ready art.</p>
+        </div>
+        <div style="padding:16px;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(82,7,79,0.04)">
+          <h4>Hosting & Support</h4>
+          <p style="color:var(--muted)">Advice and packages for hosting, backups, and ongoing support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+   <section id="contact" class="contact">
+  <h3  class="underline-orange">Contact us</h3>
+  <form action="https://formspree.io/f/xgvnanen" method="POST" class="contact-form">
+  <div class="form-left">
+    <label for="name">Your Name</label>
+    <input name="name" id="name" placeholder="Malinga Maya" required />
+
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" placeholder="you@example.com" required />
+
+    <label for="service">Service</label>
+    <select name="service" id="service">
+      <option>Website</option>
+      <option>System</option>
+      <option>Graphics</option>
+      <option>Hosting</option>
+    </select>
+
+    <label for="budget">Budget (MK)</label>
+    <input name="budget" id="budget" placeholder="e.g. 150000" />
+
+    <div class="form-buttons">
+      <button type="submit" class="btn">Send</button>
+      <button type="reset" class="ghost">Clear</button>
+    </div>
+  </div>
+
+  <div class="form-right">
+    <label for="message">Message</label>
+    <textarea name="message" id="message" rows="8" placeholder="Tell us about your project..." required></textarea>
+
+    <div class="contact-info">
+      <strong>Phone:</strong> 0881620093<br/>
+      <strong>Email:</strong> dawndigitalhub@example.com
+    </div>
+  </div>
+</form>
+
+</section>
+
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>&copy; <span id="year"></span> Dawn Digital Hub — All rights reserved</div>
+        <div style="color:var(--muted)">Lilongwe, Malawi</div>
+      </div>
+    </footer>
+  </main>
+  <script>
+  const form = document.querySelector('form');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault(); // prevent default to show message
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(response => {
+      if(response.ok) {
+        alert('Thank you! Your message has been sent.');
+        form.reset();
+      } else { alert('Oops! Something went wrong.'); }
+    })
+    .catch(err => alert('Oops! Error sending message.'));
+  });
+</script>
+
+
+  <!-- JS: interactions, micro-animations and simple carousel -->
+  <script>
+    // small utilities
+    const select = (s) => document.querySelector(s);
+    const qAll = (s) => [...document.querySelectorAll(s)];
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hero tilt micro-interaction
+    const hero = document.getElementById('heroCard');
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      hero.style.transform = `perspective(900px) rotateX(${ -y * 6 }deg) rotateY(${ x * 6 }deg)`;
+    });
+    hero.addEventListener('mouseleave', () => hero.style.transform = 'perspective(900px) rotateX(0) rotateY(0)');
+
+    // tiny carousel auto-scroll + drag support
+    const carousel = document.getElementById('carousel');
+    let isDown = false, startX, scrollLeft;
+    carousel.addEventListener('mousedown', (e) => { isDown = true; carousel.classList.add('active'); startX = e.pageX - carousel.offsetLeft; scrollLeft = carousel.scrollLeft; });
+    carousel.addEventListener('mouseleave', () => { isDown = false; carousel.classList.remove('active'); });
+    carousel.addEventListener('mouseup', () => { isDown = false; carousel.classList.remove('active'); });
+    carousel.addEventListener('mousemove', (e) => { if(!isDown) return; e.preventDefault(); const x = e.pageX - carousel.offsetLeft; const walk = (x - startX) * 1.6; carousel.scrollLeft = scrollLeft - walk; });
+
+    // auto-scroll loop
+    function autoScroll(){
+      carousel.scrollBy({left:1, behavior:'smooth'});
+      // wrap when near the end
+      if(carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10) {
+        carousel.scrollTo({left:0, behavior:'smooth'});
+      }
+    }
+    let autoInterval = setInterval(autoScroll, 30);
+    carousel.addEventListener('mouseover', () => clearInterval(autoInterval));
+    carousel.addEventListener('mouseout', () => autoInterval = setInterval(autoScroll, 30));
+
+    // tilt effect for cards (lightweight) - move with mouse on hover
+    qAll('.tilt').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) translateZ(0) rotateX(${ -y * 6 }deg) rotateY(${ x * 6 }deg)`;
+      });
+      el.addEventListener('mouseleave', () => el.style.transform = 'none');
+    });
+
+    // Fake form submit (demo only) — does not send data.
+    const submitBtn = select('#submitBtn');
+    submitBtn.addEventListener('click', () => {
+      const name = select('#name').value || 'Client';
+      const service = select('#service').value;
+      const budget = select('#budget').value || 'TBD';
+      // small success toast
+      showToast(`${name}, thanks! We received your request for ${service} (budget: MK ${budget}). We'll contact you.`)
+      // clear inputs for demo
+      setTimeout(() => { select('#name').value=''; select('#email').value=''; select('#message').value=''; select('#budget').value=''; }, 900);
+    });
+
+    // clear
+    select('#clearBtn').addEventListener('click', () => { qAll('input, textarea').forEach(i => i.value='') });
+
+    // simple toast
+    function showToast(message){
+      const t = document.createElement('div');
+      t.textContent = message;
+      t.style.position='fixed';t.style.right='18px';t.style.bottom='18px';t.style.padding='12px 16px';t.style.background='linear-gradient(90deg,var(--brand-dark),var(--brand-accent))';t.style.color='#fff';t.style.borderRadius='10px';t.style.boxShadow='0 12px 36px rgba(82,7,79,0.16)';t.style.zIndex=9999;t.style.fontWeight=700;
+      document.body.appendChild(t);
+      setTimeout(()=>{t.style.transition='opacity .6s';t.style.opacity=0;setTimeout(()=>t.remove(),600)},2600);
+    }
+
+    // keyboard shortcut: press "g" to focus contact name (small dev nicety)
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='g') select('#name').focus() })
+
+    // Accessibility hint: ensure anchor nav on small screens
+    // If nav is hidden (mobile), append a small sticky minibutton
+    function ensureMobileNav(){
+      if(window.innerWidth < 980){
+        if(!document.getElementById('miniNav')){
+          const btn = document.createElement('a');
+          btn.id='miniNav';btn.href='#services';btn.textContent='Services';btn.style.position='fixed';btn.style.left='14px';btn.style.bottom='14px';btn.style.padding='10px 12px';btn.style.borderRadius='12px';btn.style.background='white';btn.style.boxShadow='0 10px 30px rgba(82,7,79,0.06)';btn.style.zIndex=9999;document.body.appendChild(btn);
+        }
+      } else {
+        const mn = document.getElementById('miniNav'); if(mn) mn.remove();
+      }
+    }
+    window.addEventListener('resize', ensureMobileNav); ensureMobileNav();
+
+  </script>
+</body>
+</html>
